@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Мюзикл учителей школы № 189. Включите фонограмму и выберите нужную сцену для репетиции.">
+<meta name="theme-color" content="#08131e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Операция «Новый год» · Школа № 189">
+<meta property="og:description" content="Новогодний мюзикл учителей. Репетиционный показ с музыкой, декорациями и выбором сцен.">
+<meta property="og:image" content="https://g0kudera.github.io/school189-musical/A01.webp">
+<link rel="preload" as="image" href="A01.webp">
+<title>Операция «Новый год» · Репетиция · Школа № 189</title>
+<style>
+:root{color-scheme:dark;--bg:#08131e;--pan:#101f2e;--line:#26394a;--fg:#f1f3f5;--dim:#a4b7c8;--gold:#ffda99;--focus:#273444;--edge:clamp(16px,3.8vw,72px);font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse at 32% -25%,#192e48,transparent 58%),var(--bg);min-height:100vh}
+button,select{cursor:pointer;color:inherit;background:transparent;border:0;font:inherit;padding:0}
+button:hover,.minor:hover{color:white;background:#ffffff0b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:400;font-family:Georgia,serif}
+h1{font-size:clamp(22px,2.1vw,36px);line-height:1.13}
+#app{padding:0 var(--edge) 24px;max-width:2020px;margin:auto}
+header,.left,.flex,.bar,.transport,.switch,.short,.links,footer,.mini,.info{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between}
+header{gap:20px;padding:24px 0}
+.left{gap:18px}
+.flake{width:53px;height:53px;color:var(--gold);flex-shrink:0}
+.kicker,.headlab{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:2.1px;font-weight:650}
+.kicker{margin-bottom:5px}
+.switch{border:1px solid #425261;border-radius:9px;padding:4px;background:#071420;gap:3px}
+.switch button{padding:9px 16px;border-radius:6px;color:var(--dim);font-weight:550;font-size:14px;white-space:nowrap}
+.switch [aria-pressed=true]{color:#102132;background:var(--gold)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,435px);gap:clamp(16px,2vw,34px);align-items:stretch}
+.content{min-width:0}
+.viewer{background:#010810;border-radius:12px;overflow:hidden;border:1px solid #3a4d5f}
+#stage{aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:black;cursor:pointer}
+#stage:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;cursor:none}
+#stage img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none}
+#stage img:first-child{position:relative;z-index:0}
+#stage img:last-child{z-index:1}
+#stage:fullscreen img{position:absolute}
+.transport{gap:14px;padding:12px 15px;background:#101e2c;border-top:1px solid var(--line)}
+.play{display:grid;place-items:center;min-width:42px;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#152331}
+.play:hover{color:#000;background:#ffe8bd}
+.icon{display:grid;place-items:center;width:29px;height:34px;border-radius:7px;flex-shrink:0}
+.icon svg,.play svg,.out svg,.short svg{height:20px;width:20px;fill:currentColor;display:block}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap}
+.seek{position:relative;flex:1;min-width:50px;height:26px;display:flex;align-items:center}
+input[type=range]{width:100%;height:4px;appearance:none;background:linear-gradient(to right,var(--gold) var(--progress,0%),#3d5267 var(--progress,0%));border-radius:8px;cursor:pointer;z-index:2;margin:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #162334}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--gold);border:0}
+.tick{position:absolute;top:17px;width:1px;height:5px;background:#8295a9;pointer-events:none}
+.dim{color:var(--dim)}
+.time{font-size:14px;font-weight:550}
+#total{font-weight:400}
+.out{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:7px;font-size:13px;color:#dae4ee;white-space:nowrap}
+.short{gap:8px;flex-wrap:wrap;margin:15px 0 20px}
+.short .dim{font-size:13px;margin-right:3px}
+.short button{border:1px solid #324555;color:#d0dce8;border-radius:6px;font-size:13px;display:flex;align-items:center;gap:6px;padding:6px 10px}
+.short svg{width:12px;height:12px;color:var(--gold)}
+.detail{padding:17px 0 6px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr minmax(180px,30%);gap:22px}
+.detail h2{margin:6px 0 7px;font-size:clamp(21px,1.8vw,30px);line-height:1.18}
+.detail p{font-size:15px;line-height:1.55;color:#c3d0db;max-width:760px}
+#next{text-align:left;align-self:start;border-left:1px solid #344556;padding:3px 0 4px 18px;font-size:15px}
+#next b{display:block;font-weight:500;line-height:1.35;margin-top:8px}
+#next .headlab{color:var(--dim);font-size:10px;letter-spacing:1.4px}
+#board{position:relative;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+#inside{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{margin:0 19px;padding:17px 0;border-bottom:1px solid var(--line)}
+.bar h2{font-size:23px}
+#counter{font-size:13px}
+#list{scrollbar-color:#44586c transparent;scrollbar-width:thin;overflow:auto;flex:1;padding:3px 0 12px}
+.part{margin:0 16px;border-bottom:1px solid #ffffff0f}
+.part:last-child{border:0}
+.chapter,.row{width:100%;display:grid;grid-template-columns:41px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:11px}
+.chapter{font-size:15px;font-weight:560;padding:13px 3px;color:#e3eaf1;border-radius:5px}
+.chapter time{color:var(--dim);font-size:13px;font-weight:450}
+.chev{font-size:18px;font-weight:400;line-height:1;transition:transform .16s}
+.part.open .chev{transform:rotate(90deg)}
+.live,.live time{color:var(--gold)}
+.items{display:none;margin-bottom:8px}
+.open .items{display:block}
+.row{padding:9px 4px;grid-template-columns:42px minmax(0,1fr) 30px;border-radius:6px;color:#afc0d0;font-size:13px;line-height:1.3}
+.row:hover{background:#1b3145}
+.row time,.row small,.links{font-size:12px}
+.row small{text-align:right;font-size:11px;color:#95a8ba;padding-right:3px}
+.row.chosen{color:#ffe5ba;background:#3a3937;box-shadow:inset 2px 0 var(--gold)}
+.row.chosen small{color:var(--gold)}
+.footnote{padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:#afc3d4;background:#0d1a26}
+footer{padding-top:16px;margin-top:20px;border-top:1px solid var(--line);gap:16px;color:#94a9bb;font-size:13px;flex-wrap:wrap}
+.links{gap:12px}
+.links button{text-decoration:underline;text-underline-offset:4px;color:#bacbdb;padding:6px 0;font-size:13px}
+kbd{font:12px "Segoe UI",sans-serif;border:1px solid #425567;color:#c7d7e4;padding:1px 5px;border-radius:4px;margin-right:3px}
+#err{color:#ffdc91;margin-bottom:12px}
+#printview{display:none}
+@media(min-width:1650px){.row,.chapter{font-size:16px}.row{padding-block:11px}.chapter{padding-block:15px}}
+@media(max-width:1120px){.main{grid-template-columns:minmax(0,1fr) 310px}.out span{display:none}.transport{gap:8px}.detail{grid-template-columns:1fr}#next{border-left:0;padding:0;display:flex;gap:10px;align-items:center}#next b{margin:0;font-size:14px}.switch button{padding:8px 11px}.left{gap:8px}.short .dim{display:none}}
+@media(max-width:920px){.main{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.flake{width:41px;height:41px}#board{height:520px}.kicker{font-size:10px}header{flex-wrap:wrap;gap:15px;padding-block:18px}.detail{gap:10px}}
+@media(max-width:620px){.transport{padding:8px;gap:5px}.out{padding:4px}.play{min-width:34px;height:34px;width:34px}.icon{width:23px}.time{font-size:12px}.short{gap:5px;margin:12px 0}.short button{padding:5px 7px;font-size:12px}.links{flex-wrap:wrap}.switch{width:100%}.switch button{flex:1;font-size:13px}.detail p{font-size:14px}.guide{display:none}.headlab{font-size:10px}.short button svg{display:none}#counter{font-size:12px}}
+@media print{ @page{size:A4;margin:13mm}body{background:white;color:#101c29}#app{display:none}#printview{display:block;font:10pt/1.35 'Segoe UI',sans-serif}#printview h1{font-size:21pt}#printview h2{font-size:15pt;margin:5mm 0 1mm;break-after:avoid}#printview p{margin:1.5mm 0 4mm}#printview article{display:grid;grid-template-columns:19mm 15mm 1fr;gap:2mm;break-inside:avoid;padding:2mm 0;border-top:1px solid #c0c6ce}#printview strong{display:block}}
+
+:root{font-size:16px}
+.kicker,.headlab{font-size:12px}
+.row,.footnote,.short button,.links button,.out{font-size:14px}
+.row small,.row time{font-size:12px}
+#loading:not([hidden]){display:flex;align-items:center;gap:14px;margin:12px 0 0;color:var(--gold);font-size:14px}
+progress{flex:1;min-width:34px;width:100%;height:6px;accent-color:var(--gold)}
+#retry{font-size:15px;text-decoration:underline}
+[disabled]{opacity:.56;cursor:wait}
+#stage.immersive{position:fixed;inset:0;z-index:99;width:100%;height:100%;aspect-ratio:auto;background:black}
+#exit{position:fixed;z-index:101;top:15px;right:15px;padding:8px 13px;border-radius:20px;background:#071420de;color:white}
+@media(max-width:620px){.kicker{font-size:10px}.short button,.links button{font-size:13px}.short{gap:7px}.short button{padding:7px 8px}#loading{font-size:13px}.switch button{font-size:14px}.out{padding:2px}.time{font-size:12px}}
+</style></head>
+<body><main id="app">
+<header>
+<div class="left">
+<svg class="flake" viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><g id="arm"><path d="M0 0V-28M-6-21L0-16 6-21M-4-25L0-22 4-25M0-10L8.66-5"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg>
+<div><div class="kicker">Школа № 189 &nbsp; / &nbsp; Репетиция</div><h1>Операция «Новый год»</h1></div></div>
+<div class="switch" aria-label="Вариант сопровождения"><button id="rich" aria-pressed="true">С акцентами</button><button id="plain" aria-pressed="false">Только декорации</button></div>
+</header>
+<div id="err" role="status" hidden></div>
+<section class="main">
+<div class="content">
+<div class="viewer">
+<div id="stage" title="Щелчок — пауза или продолжение"><img id="under" alt="" src="A01.webp" fetchpriority="high"><img id="top" alt="Афиша мюзикла"></div>
+<div class="transport">
+<button class="play" id="play" aria-label="Воспроизвести"></button>
+<button class="icon" id="prev" title="Предыдущий кадр (←)" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 5v14L8 12z"/></svg></button>
+<button class="icon" id="forward" title="Следующий кадр (→)" aria-label="Следующий кадр"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+<span class="time tnum" id="time">00:00</span>
+<div class="seek" id="rail"><input aria-label="Позиция фонограммы" id="seek" type="range" min="0" step=".05" max="2159.44" value="0"></div>
+<span id="total" class="time tnum dim">35:59</span>
+<button class="icon" id="mute" aria-label="Выключить звук"></button>
+<button class="out" id="full" title="Только изображение на весь экран (F)" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg><span>Во весь экран</span></button>
+</div></div>
+<div id="loading" role="status"><span id="loadtext">Загрузка фонограммы…</span><progress id="progress" value="0" max="34551014"></progress><button id="retry" hidden>Повторить</button></div><nav class="short" id="moments"><span class="dim">Послушать фрагмент</span></nav>
+<section class="detail">
+<div><div class="headlab" id="which"></div><h2 id="caption"></h2><p id="note"></p></div>
+<button id="next"></button>
+</section>
+</div>
+<aside id="board"><div id="inside">
+<div class="bar"><h2>Партитура</h2><span id="counter" class="dim tnum"></span></div>
+<div id="list"></div>
+<p class="footnote" id="about"></p>
+</div></aside>
+</section>
+<footer><span class="guide"><kbd>Пробел</kbd> пауза &nbsp; <kbd>←</kbd><kbd>→</kbd> по кадрам &nbsp; <kbd>F</kbd> полный экран &nbsp; <kbd>Esc</kbd> выход</span>
+<div class="links"><button id="restart">К афише</button><button id="print">Печать партитуры</button><button id="replace">Выбрать MP3</button><input id="audiofile" type="file" accept=".mp3,audio/mpeg" hidden></div>
+</footer></main>
+<button id="exit" hidden>Выйти</button><section id="printview"></section>
+<audio id="sound" preload="auto"></audio>
+<script>
+const cues=[{"part":0,"t":0.0,"img":"001","bg":"001","label":"Часы ещё светятся","note":"Первые ноты музыкальной шкатулки. Оставить поляну пустой до выхода Снегурочки.","fade":0.0},{"part":0,"t":15.4,"img":"002","bg":null,"label":"Свет уходит","note":"Смена мелодии. Обод тускнеет, пока Снегурочка пытается успокоить зал.","fade":1.2},{"part":0,"t":33.9,"img":"003","bg":"003","label":"«Остановились!»","note":"Погасить фонари на ключевом слове. На всех трёх попытках перезагрузки держать сцену неподвижной.","fade":0.22},{"part":0,"t":87.0,"img":"006","bg":null,"label":"Смех Вредин","note":"Отдать первый смешок голосу из-за сцены. По краям леса меняется оттенок.","fade":0.55},{"part":0,"t":132.4,"img":"007","bg":"007","label":"Песня Вредин","note":"Дать место синхронному выходу и позам. Лица и таблички зрители увидят на сцене.","fade":0.75},{"part":0,"t":249.5,"img":"008","bg":null,"label":"«Что же делать?»","note":"На короткой паузе снять фиолетовый свет. Дед Мороз и Снегурочка остаются у погасших часов.","fade":1.1},{"part":1,"t":265.4,"img":"S01","bg":"S01","label":"«В новой большой школе…»","note":"Впервые показать знакомый фасад. Этот же вид вернётся в финальном поздравлении Снегурочки.","fade":1.25},{"part":1,"t":276.7,"img":"A11","bg":"009","label":"Вход в школу","note":"На инструментальном переходе пройти с улицы в коридор. Вывести Машу и Витю с разных сторон.","fade":0.85,"alt":"На музыкальном переходе от фасада школы к знакомому коридору вывести Машу и Витю с разных сторон."},{"part":1,"t":288.2,"img":"009","bg":null,"label":"«Вить, представляешь…»","note":"Название школы исчезает. Теперь коридор принадлежит героям. Двоечники выходят без экранных дублёров.","fade":0.5},{"part":1,"t":383.1,"img":"010","bg":null,"label":"Песня двоечников","note":"Коридор становится светлее. Пусть зритель разглядывает танец двух учителей и их рюкзаки.","fade":0.45},{"part":1,"t":467.6,"img":"011","bg":"011","label":"Звон после «Я уже готов!»","note":"Охладить свет в глубине ровно на звонке. Ребята оборачиваются к окну перед появлением Снегурочки.","fade":0.36},{"part":1,"t":509.3,"img":"013","bg":"013","label":"«В путь!»","note":"По полу к окну ложится золотой след. Дать Вите договорить про риск, пока остальные готовы шагнуть.","fade":1.5},{"part":1,"t":525.6,"img":"014","bg":"014","label":"Из окна в лес","note":"Начало оркестрового перехода. Дать героям семь секунд, чтобы разойтись и открыть поляну.","fade":1.2},{"part":2,"t":532.3,"img":"015","bg":"015","label":"Первый возглас Бабок-Ёжек","note":"Избушка появляется на раннем музыкальном выходе. Не ждать первой разговорной реплики.","fade":0.22},{"part":2,"t":600.7,"img":"017","bg":null,"label":"Избушка без бензина","note":"Немного приглушить окна на словах об отказе избушки. Пауза работает вместе с жалобой Яги.","fade":0.6},{"part":2,"t":624.8,"img":"019","bg":"019","label":"«Сейчас покажу, как надо!»","note":"С первым ударом дать тепло в окнах. Когда двоечники повторяют движения, экран держать спокойно.","fade":0.32},{"part":2,"t":731.1,"img":"020","bg":null,"label":"Приглашение на праздник","note":"Танец закончился. Снова слышны герои. Оставить актрисам время раскрыть бумажную карту.","fade":1.1},{"part":2,"t":780.7,"img":"A15","bg":"022","label":"Карта после шутки про дерево","note":"Показываем маршрут только после того, как Яги закончили объяснять дорогу. Переворачивается бумажная карта в руках.","fade":0.5,"alt":"После шутки Яг про дерево зажигается только тропа до болота. Всю дорогу зритель увидит на обратном пути."},{"part":3,"t":790.6,"img":"023","bg":"023","label":"Зимнее болото","note":"Сменить карту на болото перед окриком «Стоп!». Замереть всей группой на самом окрике.","fade":1.0},{"part":3,"t":865.3,"img":"026","bg":"026","label":"Басовый проигрыш","note":"На первых нотах баса загораются огоньки. Кикиморы могут начать движение до вступления вокала.","fade":0.6},{"part":3,"t":923.7,"img":"027","bg":null,"label":"Припев Кикимор","note":"Герои подхватывают ритм. Поддержать общий танец светом вдоль берега.","fade":0.7},{"part":3,"t":964.3,"img":"028","bg":null,"label":"«Вот видите, мы артистки!»","note":"Вернуть спокойный свет. На вопросе «Даже тем, кто вам не нравится?» дать Маше выйти вперёд.","fade":1.1},{"part":3,"t":1029.7,"img":"029","bg":"029","label":"Камешек в ладони","note":"Кикимора передаёт камешек Маше. Небольшой отблеск на правом берегу подсказывает путь.","fade":0.9},{"part":4,"t":1043.8,"img":"031","bg":"031","label":"Мост перед выходом Волка","note":"На низких фортепианных нотах открыть пустой мост. В 17:28,7 прозвучит «Кто идёт?». Дать Волку войти одному.","fade":1.1},{"part":4,"t":1083.1,"img":"A19","bg":"032","label":"«Сначала экзамен!»","note":"Оставить общий заголовок на первые два вопроса. В записи звучит «Кто быстрее…», а на старой карточке A20 написано «Что быстрее…».","fade":0.28,"alt":"Первые два вопроса Волк задаёт у моста. Дайте залу ответить вместе с двоечниками."},{"part":4,"t":1119.4,"img":"A22","bg":"033","label":"Третий вопрос","note":"Волк переводит взгляд с героев в зал. На «Доброта?» и «Дружба?» вопрос ещё виден. Дать залу две секунды на догадку.","fade":0.18,"alt":"На третьем вопросе слегка затемнить мост. Никаких подсказок до ответа двоечника."},{"part":4,"t":1127.0,"img":"A23","bg":"034","label":"«Вот!»","note":"Первый кадр с ответом. На подтверждении Волк отступает от середины моста, открывая проход друзьям.","fade":0.0,"alt":"На подтверждении Волк делает шаг в сторону. Мост теплеет, открывая дорогу."},{"part":4,"t":1132.6,"img":"035","bg":"035","label":"Танец Волка","note":"Убрать текст на музыкальном подъёме. Двоечники становятся зайцами. Вокал начинается около 18:57.","fade":0.38},{"part":4,"t":1200.1,"img":"034","bg":null,"label":"«Признаюсь…»","note":"После гитарной концовки Волк впервые говорит без напускной важности. Дать ему спокойно снять позу.","fade":0.9},{"part":4,"t":1221.6,"img":"036","bg":"036","label":"«Тогда я с вами»","note":"Золотая дорожка справа. На поклоне Волка вся группа проходит через мост.","fade":0.8},{"part":5,"t":1232.4,"img":"A26","bg":"037","label":"Приём у Лешего","note":"На последних тактах перехода открыть кабинет. К слову «Следующий!» стол и папки уже на месте.","fade":0.55,"alt":"На последних тактах открыть кабинет. К слову «Следующий!» стол и папки уже на месте."},{"part":5,"t":1298.5,"img":"039","bg":"039","label":"Марш Лешего","note":"Вступление марша. Леший первым встаёт из-за стола и задаёт ритм папкой.","fade":0.4},{"part":5,"t":1331.9,"img":"040","bg":null,"label":"Хор подхватывает марш","note":"Остальные подхватывают шаг Лешего. Сохранить свободный центр за актёрами.","fade":0.5},{"part":5,"t":1363.3,"img":"041","bg":"041","label":"«Всё. Понял»","note":"На окончании марша остановить движение группы. Леший закрывает папку.","fade":0.6},{"part":6,"t":1397.4,"img":"043","bg":"043","label":"«Идите прямо до развилки»","note":"Открыть две дороги. Пока Леший говорит, актёры по очереди смотрят налево и направо.","fade":0.9},{"part":6,"t":1407.2,"img":"A28","bg":"044","label":"«Не входить»","note":"Знак появляется на словах Лешего. Оставить его на шутке про «Не выходить».","fade":0.18,"alt":"Ветвь дороги становится светлее. Пусть Леший сам показывает, куда идти, и выдерживает шутку про вторую табличку."},{"part":6,"t":1420.5,"img":"045","bg":"045","label":"Дополнительная песня в пути","note":"В записи здесь целый номер. Пусть герои по очереди задают шаг группе, пока дорога остаётся в кадре.","fade":0.8},{"part":6,"t":1456.8,"img":"046","bg":null,"label":"Последний повтор о дороге","note":"Остановить группу у Чёрной ели. Оставить проход для выхода Вредин. Замок ещё не виден.","fade":1.5},{"part":7,"t":1472.7,"img":"047","bg":"047","label":"Ворота замка","note":"Последний удар песни обрывает путь. На «Ну что, команда?» зритель уже в замке. Держать ворота тёмными.","fade":0.2},{"part":7,"t":1544.6,"img":"049","bg":null,"label":"Маша делает шаг вперёд","note":"Смягчить холодный свет. Пока герои только предлагают дружбу, фонари остаются погашенными.","fade":1.4},{"part":7,"t":1585.2,"img":"052","bg":"052","label":"«Почему она погасла?»","note":"Шкатулка открыта. На экране ещё нет тёплого света. Маша готовит камешек.","fade":0.6},{"part":7,"t":1601.0,"img":"053","bg":"053","label":"Первый фонарь","note":"На слове «вместе» Маша поднимает камешек. Слева у ворот появляется первый огонёк.","fade":0.64},{"part":7,"t":1606.9,"img":"054","bg":"054","label":"Второй фонарь","note":"Вступают струны. Волк протягивает лапу, Леший даёт руку. Загорается свет справа.","fade":0.85},{"part":7,"t":1617.4,"img":"055","bg":"055","label":"Боковые башни","note":"Появляется второй голос. Двоечники и Вредины по очереди замыкают круг. Центр замка ещё тёмный.","fade":1.1},{"part":7,"t":1638.3,"img":"056","bg":"056","label":"Вспыхивает Искра","note":"На первом общем припеве открыть свет центральной башни. Поднять шкатулку над сомкнутыми руками.","fade":0.43},{"part":7,"t":1674.4,"img":"057","bg":null,"label":"Признания Вредин","note":"Снять самый яркий свет на первом признании. Вредины выходят из круга по одной, затем отдают шкатулку.","fade":1.2},{"part":8,"t":1716.3,"img":"058","bg":null,"label":"Дорога светится целиком","note":"Витя договаривает про Деда Мороза. На карте виден весь пройденный путь. Группа уже разворачивается к часам.","fade":0.45},{"part":8,"t":1719.0,"img":"059","bg":"059","label":"Снова у часов","note":"На синтезаторе дать один общий выход. До «Ура!» всего семь секунд. Сольные поклоны будут после песни.","fade":0.68},{"part":8,"t":1728.2,"img":"060","bg":"060","label":"«Часы снова идут!»","note":"Вернуть золото обода и свет фонарей. Это световая смена, стрелки на исходных рисунках неподвижны.","fade":0.54},{"part":8,"t":1803.9,"img":"062","bg":null,"label":"Герои вспоминают обещания","note":"Дать Яге, Кикиморе, Волку и Лешему по собственному жесту на их репликах. Сохранить место в центре для Деда Мороза.","fade":1.2},{"part":8,"t":1855.5,"img":"064","bg":"064","label":"Общее «Готовы!»","note":"Дед Мороз поднимает посох на вопросе, зал и герои отвечают. На ответе загораются огни на ёлках.","fade":0.24},{"part":9,"t":1871.5,"img":"065","bg":"065","label":"Праздничный город","note":"С первым оркестровым вступлением открыть панораму города. Начать общую мизансцену без титров.","fade":1.3},{"part":9,"t":1911.6,"img":"068","bg":"068","label":"Первый припев","note":"Гирлянды вспыхивают ярче. Два героя по краям сцены показывают залу ритм хлопков.","fade":0.5},{"part":9,"t":1934.8,"img":"069","bg":null,"label":"Второй куплет","note":"Свет в домах. На втором куплете дать героям обменяться знакомыми движениями из их номеров.","fade":1.2},{"part":9,"t":1971.8,"img":"070","bg":null,"label":"Второй припев","note":"Повторить хлопки вместе с залом. Центральные герои делают шаг к краю сцены.","fade":0.6},{"part":9,"t":1994.1,"img":"067","bg":null,"label":"«Миллионы рук…»","note":"В фонограмме есть дополнительная вставка. Взяться за руки и повторить жест из замка, теперь лицом к залу.","fade":1.0},{"part":9,"t":2013.8,"img":"071","bg":"071","label":"Последний припев","note":"Кульминация общего танца. Маша и Витя поднимают Искру, Дед Мороз со Снегурочкой выходят в центр.","fade":0.7},{"part":9,"t":2050.7,"img":"072","bg":"072","label":"Пожелание Деда Мороза","note":"Музыка стихает. Дать выступить двум ведущим. До общего поздравления фамилий на экране нет.","fade":1.3},{"part":9,"t":2060.7,"img":"S01","bg":"S01","label":"«В нашей большой школьной семье…»","note":"На голосе Снегурочки вернуть тот же школьный фасад, что в начале путешествия. Общее «С Новым годом!» звучит у своей школы.","fade":1.15},{"part":10,"t":2073.0,"img":"072","bg":"072","label":"Первый общий поклон","note":"После поздравления остаётся около 86 секунд инструментальной музыки. Сначала поклониться всем вместе.","fade":1.0},{"part":10,"t":2079.0,"img":"A36","bg":null,"label":"Маша, Витя и двоечники","note":"Первые выходят четыре школьных героя. Фамилии взяты из прежних карточек, перед показом сверить состав.","fade":0.5},{"part":10,"t":2088.0,"img":"A38","bg":null,"label":"Волк и Леший","note":"Волк и Леший показывают по одному движению из своих номеров. Затем приглашают лесные группы.","fade":0.5},{"part":10,"t":2097.0,"img":"A41","bg":null,"label":"Бабки-Ёжки · первая группа","note":"Начало общего поклона Яг. Вся группа остаётся на сцене на обеих карточках.","fade":0.5},{"part":10,"t":2105.0,"img":"A42","bg":null,"label":"Бабки-Ёжки · вторая группа","note":"На второй карточке все Яги вместе повторяют свой характерный жест.","fade":0.5},{"part":10,"t":2113.0,"img":"A43","bg":null,"label":"Кикиморы","note":"Группа Кикимор выходит вперёд. Оставить время прочитать все шесть фамилий.","fade":0.5},{"part":10,"t":2124.0,"img":"A39","bg":null,"label":"Вредины","note":"Синхронно повторить первую позу из пролога и закончить её улыбкой.","fade":0.5},{"part":10,"t":2135.0,"img":"A37","bg":null,"label":"Дед Мороз и Снегурочка","note":"Ведущие приглашают коллег на заключительный общий поклон.","fade":0.5},{"part":10,"t":2144.0,"img":"A40","bg":"072","label":"Афиша и общее фото","note":"На последних нотах собрать всех вместе. Последний кадр останется на экране после окончания записи.","fade":1.1,"alt":"Общий поклон и выходы групп на фоне города. Оставить город и после остановки фонограммы."}], names=["Пролог","Школа № 189","Бабки-Ёжки","Кикиморы","Серый Волк","Лесное управление","Дорога к замку","Замок","Возвращение","Финальная песня","Поклоны"];
+const $=id=>document.getElementById(id), au=$('sound'), list=$('list'), stage=$('stage'), seek=$('seek');
+const svg=p=>'<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>',tri=svg('M6 3.8 20 12 6 20.2Z');
+const duration=2159.438,fmt=(v,prec=false)=>{v=prec?Math.round(v*10)/10:Math.floor(v+.001);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v)%60).padStart(2,'0')+(prec&&Math.round(v*10)%10?','+Math.round(v*10)%10:'')};
+let loadTicket=0,loaded=false;const imgs=new Map(), warmed=new Map();
+let clean=false,poster=true,items=[],ix=-1,part=-1,seq=0,targetId='',rowEls=[],groupEls=[],lastOpen=0,urlA='',scrub=false;
+function status(s){$('err').textContent=s;$('err').hidden=!s}
+function preload(id){
+ if(!id)return;
+ if(!warmed.has(id)){let im=new Image(); im.src=imgs.get(id); warmed.set(id,im)}
+ while(warmed.size>6)warmed.delete(warmed.keys().next().value);
+ return warmed.get(id);
+}
+function display(id,fade=0){
+ const token=++seq, old=targetId;targetId=id;
+ const a=$('under'), b=$('top');
+ const change=()=>{
+ if(seq!==token)return;
+ b.style.transition='none';
+ if(!old||!fade||id===old){a.src=b.src=imgs.get(id);b.style.opacity=1}
+ else{a.src=imgs.get(old);b.src=imgs.get(id);b.style.opacity=0;void b.offsetWidth;b.style.transition='opacity '+fade+'s ease-in-out';b.style.opacity=1}
+ b.alt=poster?'Афиша мюзикла':items[ix].label;
+ };
+ const frame=preload(id);
+ if(frame.complete&&frame.naturalWidth)change();else frame.decode().then(change).catch(()=>{if(seq===token)change()});
+ for(let j=1;j<=2;j++)preload(items[ix+j]?.id)
+}
+function setOpen(n,doScroll=false){
+ lastOpen=n;groupEls.forEach((g,i)=>{g.classList.toggle('open',i===n);g.firstChild.setAttribute('aria-expanded',i===n?'true':'false')});
+ if(doScroll&&n>=0)list.scrollTop=groupEls[n].offsetTop-groupEls[0].offsetTop-3
+}
+function build(){
+ items=cues.filter(c=>!clean||c.bg).map(c=>({...c,id:clean?c.bg:c.img}));
+ $('rich').setAttribute('aria-pressed',String(!clean));$('plain').setAttribute('aria-pressed',String(clean));
+ $('counter').textContent=names.length+' сцен · '+items.length+' '+(items.length%10===2?'кадра':'кадров');
+ $('about').textContent=clean?'Фоны без надписей и титров. Свет меняется на ключевых репликах. Можно переключить вариант во время песни.':'Подписи, вопросы Волка и титры на поклонах. Нажмите на сцену, затем на нужную реплику. Фонограмма загружается автоматически.';
+ list.replaceChildren();rowEls=[];groupEls=[];
+ names.forEach((name,n)=>{
+ const g=document.createElement('section'), bs=document.createElement('button'), wrap=document.createElement('div'), first=items.find(c=>c.part===n);
+ g.className='part';wrap.className='items';bs.className='chapter';
+ bs.innerHTML='<time class="tnum">'+fmt(first.t)+'</time><span>'+name+'</span><span class="chev">›</span>';
+ bs.onclick=()=>setOpen(lastOpen===n?-1:n,true);
+ g.append(bs,wrap);list.append(g);groupEls.push(g);
+ items.forEach((c,i)=>{
+ if(c.part!==n)return;
+ const b=document.createElement('button');b.className='row';
+ b.innerHTML='<time class="tnum">'+fmt(c.t)+'</time><span>'+c.label+'</span><small>'+c.id+'</small>';
+ b.title=fmt(c.t,true)+' · '+c.note;
+ b.onclick=()=>jump(c.t);wrap.append(b);rowEls[i]=b
+ })
+ });
+ ix=-2;part=-2;sync(true);lockControls(!loaded)
+}
+function locate(t){
+ let i=0;while(i+1<items.length&&items[i+1].t<=t+.001)i++;return i
+}
+function sync(force=false){
+ const t=au.currentTime||0;
+ if(!scrub){seek.value=String(t);seek.style.setProperty('--progress',t/Number(seek.max)*100+'%')}
+ $('time').textContent=fmt(t);
+ let i=poster?-1:locate(t);if(!force&&ix===i)return;
+ ix=i;const c=items[i],n=c?.part??0;
+ if(n!==part||force){setOpen(n,force||n>0);part=n}
+ groupEls.forEach((g,k)=>g.firstChild.classList.toggle('live',n===k));
+ rowEls.forEach((r,k)=>r.classList.toggle('chosen',i===k));
+ if(lastOpen===n&&i>=0){
+ let r=rowEls[i].getBoundingClientRect(), l=list.getBoundingClientRect();if(r.bottom>l.bottom-4)list.scrollTop+=r.bottom-l.bottom+10;else if(r.top<l.top)list.scrollTop-=l.top-r.top+10}
+ display(poster?(clean?'001':'A01'):c.id,force||au.paused||au.seeking?0:c.fade);
+ $('which').textContent=poster?'До начала · '+(clean?'001':'A01'):names[n]+'  /  '+fmt(c.t,true)+'  /  '+c.id;
+ $('caption').textContent=poster?'Как вернуть свет в школу':c.label;
+ $('note').textContent=poster?'Начните с пролога или выберите фрагмент. Сравните два варианта в одной и той же точке фонограммы. В полном экране виден только задник.':clean?(c.alt||c.note):c.note;
+ const q=items[i+1];$('next').innerHTML=q?'<span class="headlab">Далее · '+fmt(q.t,true)+'</span><b>'+q.label+'</b>':'<span class="headlab">Финал</span><b>Вернуться к началу</b>'
+}
+function mediaButtons(){
+ $('play').innerHTML=au.paused?tri:svg('M5 4h5v16H5zM14 4h5v16h-5z');$('play').title=au.paused?'Воспроизвести':'Приостановить';$('play').setAttribute('aria-label',$('play').title);
+ $('mute').innerHTML=svg('M3 9h4l5-4v14l-5-4H3Z'+(au.muted?'M15 9l1-1 2.5 2.5L21 8l1 1-2.5 3 2.5 3-1 1-2.5-2.5-2.5 2.5-1-1 2.5-3Z':'M15 8a5 5 0 0 1 0 8v-2a3.1 3.1 0 0 0 0-4ZM17 4a9 9 0 0 1 0 16v-2a7 7 0 0 0 0-12Z'));
+ $('mute').title=au.muted?'Включить звук':'Выключить звук';$('mute').setAttribute('aria-label',$('mute').title)
+}
+function jump(t,start=false){
+ if(!loaded)return;
+ poster=false;au.currentTime=Math.max(0,Math.min(t,Number(seek.max)));sync(true);if(start)play()
+}
+async function play(){
+ if(!loaded)return;
+ if(au.ended)jump(0);if(poster){poster=false;sync(true)}
+ try{await au.play()}catch(e){if(e.name!=='AbortError')status('Не получилось запустить звук. Повторите в браузере или выберите локальный MP3.')}
+}
+function toggle(){if(au.paused)play();else au.pause()}
+function reset(){au.pause();au.currentTime=0;poster=true;sync(true);list.scrollTop=0;mediaButtons()}
+function go(k){const c=items[ix+k];if(c)jump(c.t);else if(k<0)reset()}
+function immersive(v){stage.classList.toggle('immersive',v);$('exit').hidden=!v}
+$('exit').onclick=()=>immersive(false);
+async function screen(){
+ if(stage.classList.contains('immersive')){immersive(false);return}
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{immersive(true)}
+}
+$('play').onclick=toggle;stage.onclick=toggle;$('prev').onclick=()=>go(-1);$('forward').onclick=()=>go(1);
+$('next').onclick=()=>ix+1===items.length?reset():go(1);
+$('restart').onclick=reset;$('full').onclick=screen;$('mute').onclick=()=>{au.muted=!au.muted;mediaButtons()};
+$('rich').onclick=()=>{if(clean){clean=false;build()}};
+$('plain').onclick=()=>{if(!clean){clean=true;build()}};
+seek.oninput=()=>{scrub=true;seek.style.setProperty('--progress',seek.value/seek.max*100+'%');$('time').textContent=fmt(+seek.value)};
+seek.onchange=()=>{scrub=false;jump(+seek.value)};seek.onpointercancel=()=>{scrub=false};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')immersive(false);
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)screen()}
+ if(e.target===seek&&!document.fullscreenElement)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}
+});
+let anim=0;
+function tick(){sync();if(!au.paused&&!au.ended)anim=requestAnimationFrame(tick)}
+au.onplay=()=>{cancelAnimationFrame(anim);mediaButtons();tick()};
+au.onpause=()=>{cancelAnimationFrame(anim);mediaButtons();sync()};
+au.ontimeupdate=()=>sync();au.onseeked=()=>sync();au.onended=()=>{mediaButtons();sync()};
+au.onloadedmetadata=()=>{
+ if(!Number.isFinite(au.duration))return;
+ seek.max=String(au.duration);$('total').textContent=fmt(au.duration);
+ if(Math.abs(au.duration-duration)>0.7)status('Продолжительность этой записи отличается от 35:59. Сигналы рассчитаны на прежнюю дорожку. Проверьте совпадение перед прогоном.')
+};
+au.onerror=()=>status('Браузер не открыл MP3. Используйте кнопку «Выбрать MP3» и укажите фонограмму.');
+$('replace').onclick=()=>$('audiofile').click();
+$('audiofile').onchange=e=>{const f=e.target.files[0];if(!f)return;loadTicket++;reset();if(urlA)URL.revokeObjectURL(urlA);urlA=URL.createObjectURL(f);status('Выбрана локальная запись «'+f.name+'». Перезагрузите страницу для возврата к встроенной.');au.src=urlA;au.load();unlock()};
+for(const [label,t] of [['Волк',1117],['Песня в пути',1411.6],['Искра',1593.5],['Часы',1713],['Поклоны',2058]]){
+ const b=document.createElement('button');b.innerHTML=tri+label;b.title='Слушать с '+fmt(t);b.onclick=()=>jump(t,true);$('moments').append(b)
+}
+for(const [idx] of names.entries()){
+ const t=cues.find(c=>c.part===idx).t;if(!t)continue;
+ const pin=document.createElement('i');pin.className='tick';pin.style.left=t/duration*100+'%';$('rail').append(pin)
+}
+function printList(){
+ let a='<h1>Операция «Новый год» · Школа № 189</h1><p>Пробный прогон · '+(clean?'Только декорации':'С акцентами')+' · 35:59 · '+items.length+' '+(clean?'кадра':'кадров')+'. Время отсчитано от начала записи. S01 — зимний фасад из комплекта школы.</p>';
+ let n=-1;for(const c of items){if(n!==c.part){n=c.part;a+='<h2>'+names[n]+'</h2>'}
+ a+='<article><time class="tnum">'+fmt(c.t,true)+'</time><span>'+c.id+'</span><div><strong>'+c.label+'</strong>'+(clean?(c.alt||c.note):c.note)+'</div></article>'}
+ $('printview').innerHTML=a
+}
+window.onbeforeprint=printList;$('print').onclick=()=>{au.pause();printList();window.print()};
+
+function lockControls(lock){
+ document.querySelectorAll('#play,#prev,#forward,#seek,#next,.row,#moments button').forEach(el=>el.disabled=lock)
+}
+function unlock(){loaded=true;lockControls(false);$('loading').hidden=true;mediaButtons()}
+const sizes=[8637753, 8637754, 8637753, 8637754];
+async function loadTrack(){
+ const ticket=++loadTicket;
+ $('retry').hidden=true;$('progress').hidden=false;$('progress').value=0;
+ let count=0;
+ function progress(n){
+  if(ticket!==loadTicket)return;
+  count+=n;$('progress').value=count;
+  $('loadtext').textContent='Загрузка фонограммы · '+Math.floor(100*count/34551014)+' %'
+ }
+ progress(0);
+ try{
+  const parts=await Promise.all(sizes.map(async (size,i)=>{
+   const response=await fetch('track-'+i+'.bin');
+   if(!response.ok)throw Error('http '+response.status);
+   let blob;
+   if(response.body&&response.body.getReader){
+    const reader=response.body.getReader(),data=[];
+    while(true){
+     const {value,done}=await reader.read();if(done)break;
+     if(ticket!==loadTicket){reader.cancel();return}
+     data.push(value);progress(value.byteLength)
+    }
+    blob=new Blob(data)
+   }else{blob=await response.blob();progress(blob.size)}
+   if(blob.size!==size)throw Error('length');return blob
+  }));
+  if(ticket!==loadTicket)return;
+  urlA=URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));
+  au.src=urlA;au.load();unlock()
+ }catch(err){
+  if(ticket!==loadTicket)return;loadTicket++;
+  $('loadtext').textContent='Не удалось загрузить звук. Проверьте соединение.';
+  $('progress').hidden=true;$('retry').hidden=false
+ }
+}
+function init(){
+ for(const id of ["001", "002", "003", "006", "007", "008", "009", "010", "011", "013", "014", "015", "017", "019", "020", "022", "023", "026", "027", "028", "029", "031", "032", "033", "034", "035", "036", "037", "039", "040", "041", "043", "044", "045", "046", "047", "049", "052", "053", "054", "055", "056", "057", "058", "059", "060", "062", "064", "065", "067", "068", "069", "070", "071", "072", "A01", "A11", "A15", "A19", "A22", "A23", "A26", "A28", "A36", "A37", "A38", "A39", "A40", "A41", "A42", "A43", "S01"])imgs.set(id,new URL(''+id+'.webp',document.baseURI).href);
+ $('retry').onclick=loadTrack;build();mediaButtons();loadTrack()
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body></html>
